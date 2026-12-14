@@ -1,0 +1,50 @@
+# Required test IDs per stage. Format: <stage> <test id>. Lines starting with # are comments.
+# `make stage N=k` runs every test with stage <= k; a stage is not passed if any listed ID is missing or not PASS.
+# Gate syntax (user decision 2026-12-06): `<stage> <ID> <n>` passes only when exactly n log lines matching ^ID<space> or
+#   ^ID- (so c_01 never matches c_010) end in " PASS" and no such line contains " FAIL". Fewer, more, any FAIL, or no
+#   matching line = NOT PASS. Lines that do not start with the ID (e.g. "  obs ...") are not counted.
+#   Entries without n (`<stage> <ID>`) keep the old meaning (a line "^ID PASS" exists); `file:` entries are unchanged.
+# Test file for ID c_02a / c_02b is src/tests/c_02.cpp (trailing letter dropped); s_ and b_ IDs map to s_NN.cpp / b_NN.cpp.
+# Copied 1D tests keep their 1D IDs and are listed as `<stage> file:<name>`: the whole test program must build and
+# exit 0 at that stage. The Makefile variable DEFERRED keeps them out of every other build.
+#   c_input_motion, c_response_spectrum: stage 12 (c_response_spectrum also needs newmark_const.* from stage 11).
+#     Activated at stage 12 (include paths edited). c_input_motion is a partial copy: 10-p, 10-p2, 10-q, 10-r are not
+#     carried (user decision D2, 2026-12-10).
+#   At that stage include paths may be changed ("path edit only", recorded in MANIFEST.sha256); test IDs that need
+#   1D-only modules (base, spectrum_partb, newmark) are listed by ID and decided with the user, never dropped silently.
+#   c_analytic: stage 1 (user decision 2026-12-06); include path edited, "path edit only", see MANIFEST.sha256.
+# Stage assignment of system and benchmark tests (user correction 2026-12-05):
+#   b_02, b_03 (static) after stage 10; s_01, s_02, b_01, b_04 after stage 12, as stage 13, system verification
+#   (user decision D4, 2026-12-10); their criteria are approved and locked before those runs.
+1 c_01 9
+1 file:c_analytic
+2 c_02a 7
+2 c_02b 6
+3 c_03 8
+4 c_04a 5
+4 c_04b 6
+5 c_05 6
+6 c_06a 9
+6 c_06b 6
+7 c_07a 6
+7 c_07b 5
+8 c_08a 7
+8 c_08b 5
+9 c_09 6
+9 file:c_rayleigh
+10 c_10a 5
+10 c_10b 5
+10 b_02 6
+10 b_03 8
+11 c_11 10
+11 file:c_newmark_const
+12 c_12 8
+12 file:c_input_motion
+12 file:c_response_spectrum
+# Stage 13 (user decision 2026-12-11): counted entries, `make gate-check` rule of the Makefile: exactly n PASS lines, no FAIL
+#   line and no SKIPPED line; an entry of stage >= 13 without n, a `file:` entry of stage >= 13 or a malformed line is NOT PASS.
+13 c_13 7
+13 s_01 3
+13 s_02 3
+13 b_01 5
+13 b_04 3

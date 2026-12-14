@@ -1,0 +1,11 @@
+# Build products and run outputs
+output/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+.DS_Store
+__MACOSX/
+*.pyc
